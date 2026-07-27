@@ -3,152 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECE 1st Year Roadmap & VLSI Guide</title>
+  <title>Spin Master — Interactive Decision Wheel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Background Animated Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
   <!-- Navigation Header -->
-  <header>
-    <div class="logo">ECE Roadmap ⚡</div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#curriculum">Curriculum</a>
-      <a href="#vlsi-path">VLSI Path</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#resources">Resources</a>
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">🎡</span>
+      <span class="logo-text">Spin Master</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero" class="active">Home</a>
+      <a href="#app-container">Create Wheel</a>
+      <a href="#" id="history-btn">History</a>
+      <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
     </nav>
-    <button id="theme-toggle">🌙 Dark Mode</button>
   </header>
 
   <!-- Hero Section -->
   <section id="hero" class="hero">
-    <h1>1st Year ECE Engineering Roadmap</h1>
-    <p>Your step-by-step guide to mastering Electronics, Communication, and Hardware Engineering.</p>
-    <a href="#curriculum" class="btn">Get Started</a>
+    <h1 class="hero-title">Spin the Wheel</h1>
+    <p class="hero-subtitle">Add your own choices, spin the wheel, and let fate decide.</p>
   </section>
 
-  <main class="container">
-
-    <!-- About Section -->
-    <section id="about" class="card">
-      <h2>Welcome to ECE</h2>
-      <p>
-        Electronics & Communication Engineering (ECE) bridges the gap between hardware and software. 
-        Whether you want to design microchips, build robotics, or develop communication systems, 
-        your first year lays the critical foundation.
-      </p>
-    </section>
-
-    <!-- VLSI Career Pathway Section -->
-    <section id="vlsi-path" class="card highlight-card">
-      <h2>🎯 VLSI & Microelectronics Pathway</h2>
-      <p>Interested in Chip Design and Semiconductor Technology? Here is your recommended journey:</p>
-      <div class="pipeline">
-        <div class="step"><span>1st Year</span><p>C Programming & Basic Electronics</p></div>
-        <div class="arrow">➔</div>
-        <div class="step"><span>2nd Year</span><p>Digital Electronics & Logic Design</p></div>
-        <div class="arrow">➔</div>
-        <div class="step"><span>3rd Year</span><p>Verilog / VHDL & FPGA Basics</p></div>
-        <div class="arrow">➔</div>
-        <div class="step"><span>4th Year</span><p>VLSI Design & Physical Synthesis</p></div>
-        <div class="arrow">➔</div>
-        <div class="step target"><span>Goal</span><p>Chip Design / ASIC Engineer</p></div>
-      </div>
-    </section>
-
-    <!-- Semester Curriculum -->
-    <section id="curriculum" class="grid-2">
-      <div class="card">
-        <h3>Semester 1</h3>
-        <ul>
-          <li><strong>Engineering Mathematics:</strong> Calculus & Linear Algebra</li>
-          <li><strong>Basic Electronics:</strong> Diodes, Transistors, & Circuit Basics</li>
-          <li><strong>Programming:</strong> C Language Fundamentals</li>
-          <li><strong>Engineering Physics:</strong> Semiconductor Mechanics</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Semester 2</h3>
-        <ul>
-          <li><strong>Digital Electronics:</strong> Boolean Algebra, Logic Gates</li>
-          <li><strong>Circuit Theory:</strong> Network Theorems, AC/DC Circuits</li>
-          <li><strong>Communication Basics:</strong> Signals & Wave Basics</li>
-          <li><strong>Python Programming:</strong> Scripting & Data Handling</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Core Skills & Progress -->
-    <section id="skills" class="card">
-      <h2>Core Skills to Master</h2>
-      <div class="skill-item">
-        <div class="skill-label"><span>C Programming</span><span>Essential</span></div>
-        <div class="progress-bar"><div class="progress c-prog"></div></div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-label"><span>Digital Logic & Electronics</span><span>High Priority</span></div>
-        <div class="progress-bar"><div class="progress digital-prog"></div></div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-label"><span>Python & Scripting</span><span>Medium Priority</span></div>
-        <div class="progress-bar"><div class="progress python-prog"></div></div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-label"><span>Arduino & Prototyping</span><span>Hands-on</span></div>
-        <div class="progress-bar"><div class="progress arduino-prog"></div></div>
-      </div>
-    </section>
-
-    <!-- Starter Projects -->
-    <section id="projects" class="card">
-      <h2>Starter Electronics Projects</h2>
-      <div class="project-grid">
-        <div class="project-card">
-          <h4>💡 LED Blinker</h4>
-          <p>Learn breadboard basics, resistors, and simple timing circuits using a 555 timer or Arduino.</p>
-        </div>
-        <div class="project-card">
-          <h4>🚦 Traffic Light System</h4>
-          <p>Understand state logic and timing delays by simulating a 4-way traffic light intersection.</p>
-        </div>
-        <div class="project-card">
-          <h4>🤖 Mini Arduino Bot</h4>
-          <p>Build an obstacle-avoiding or line-following robot using ultrasonic sensors and motor drivers.</p>
+  <!-- Main Application Area -->
+  <main id="app-container" class="main-layout">
+    
+    <!-- Left Column: Wheel Display -->
+    <div class="wheel-column">
+      <div class="wheel-stage">
+        <div class="pointer"></div>
+        <div class="wheel-wrapper">
+          <canvas id="wheel-canvas" width="500" height="500"></canvas>
+          <button id="spin-btn" class="spin-center-btn">SPIN</button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Resources Section -->
-    <section id="resources" class="card">
-      <h2>Recommended Resources</h2>
-      <div class="resources-list">
-        <div>
-          <h4>YouTube Channels</h4>
-          <ul>
-            <li>NPTEL HRD (IIT Lectures)</li>
-            <li>All About Electronics</li>
-            <li>Neso Academy (Digital Electronics)</li>
-          </ul>
+    <!-- Right Column: Controls & Glass Card -->
+    <div class="controls-column">
+      <div class="glass-card">
+        
+        <div class="card-header">
+          <h2>Wheel Options</h2>
+          <span id="item-count" class="badge">0 options</span>
         </div>
-        <div>
-          <h4>Books & References</h4>
-          <ul>
-            <li><em>Digital Design</em> by M. Morris Mano</li>
-            <li><em>Electronic Devices and Circuit Theory</em> by Boylestad</li>
-            <li><em>Let Us C</em> by Yashavant Kanetkar</li>
-          </ul>
+
+        <!-- Input Group -->
+        <div class="input-group">
+          <input type="text" id="option-input" placeholder="Add option (e.g. Pizza, Gym)..." maxlength="30">
+          <button id="add-btn" class="btn primary-btn">+ Add</button>
         </div>
+
+        <!-- Options Drag & Drop List -->
+        <ul id="options-list" class="options-list"></ul>
+
+        <!-- Action Tools -->
+        <div class="button-group">
+          <button id="shuffle-btn" class="btn secondary-btn" title="Shuffle items">🔀 Shuffle</button>
+          <button id="colors-btn" class="btn secondary-btn" title="Randomize Colors">🎨 Colors</button>
+          <button id="clear-btn" class="btn secondary-btn danger" title="Clear all items">🗑 Clear</button>
+        </div>
+
+        <!-- Additional Utility Tools -->
+        <div class="utility-row">
+          <button id="export-btn" class="btn text-btn">📥 Export JSON</button>
+          <button id="import-btn" class="btn text-btn">📤 Import JSON</button>
+          <input type="file" id="import-file" accept=".json" style="display:none">
+        </div>
+
       </div>
-    </section>
+    </div>
 
   </main>
 
-  <footer>
-    <p>© 2026 ECE Student Hub | Built for Future Chip Engineers</p>
-  </footer>
+  <!-- Winner Modal Popup -->
+  <div id="winner-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h2 class="modal-title">Congratulations!</h2>
+      <p class="modal-subtitle">The wheel has spoken</p>
+      <div id="winner-display" class="winner-box">--</div>
+      <div class="modal-actions">
+        <button id="spin-again-btn" class="btn primary-btn">Spin Again</button>
+        <button id="close-modal-btn" class="btn secondary-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Winners Drawer -->
+  <div id="history-drawer" class="drawer-backdrop">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h3>🏆 Winner History</h3>
+        <button id="close-drawer-btn" class="close-btn">&times;</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <button id="clear-history-btn" class="btn secondary-btn danger full-width">Clear History</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
